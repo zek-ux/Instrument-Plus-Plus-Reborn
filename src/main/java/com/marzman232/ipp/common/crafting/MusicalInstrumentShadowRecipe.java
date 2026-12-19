@@ -19,10 +19,13 @@ public class MusicalInstrumentShadowRecipe implements Recipe<RecipeInput> {
 	public Ingredient bottom = null;
 	public NoteBlockInstrument instrument = null;
 
-	public MusicalInstrumentShadowRecipe(ResourceLocation id, Ingredient bottom, NoteBlockInstrument instrument) {
+	public String source;
+
+	public MusicalInstrumentShadowRecipe(ResourceLocation id, Ingredient bottom, NoteBlockInstrument instrument, String source) {
 		this.id = id;
 		this.bottom = bottom;
 		this.instrument = instrument;
+		this.source = source;
 	}
 	public MusicalInstrumentShadowRecipe(Ingredient bottom, String instrument) {
 		this.bottom = bottom;

@@ -72,5 +72,9 @@
 
   "gui.ipp.jei.instrument.tip": "Timbre: %s",
 
-  "jei.ipp.musical_instrument": "Musical Instrument of Note Block"
+  "jei.ipp.musical_instrument": "Musical Instrument of Note Block",
+
+  "jei.ipp.source.tip": "Added By: %s",
+  "jei.ipp.source.minecraft": "Minecraft",
+  "jei.ipp.source.ipp": "Instrument++"
 }

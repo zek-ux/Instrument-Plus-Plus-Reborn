@@ -19,6 +19,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
 
+import java.util.ArrayList;
 import java.util.IdentityHashMap;
 
 import static com.marzman232.ipp.common.register.IPPInstruments.*;
@@ -34,6 +35,8 @@ import static com.marzman232.ipp.common.register.IPPInstruments.*;
 public class InstrumentPlusPlus {
     public static final String MODID = "ipp";
     public static final Logger LOGGER = LogUtils.getLogger();
+
+    public static ArrayList<String> ModdedInstruments = new ArrayList<>();
 
     public InstrumentPlusPlus(IEventBus modEventBus, ModContainer modContainer) {
         IPPContent.modConstruction(modEventBus);
@@ -100,8 +103,13 @@ public class InstrumentPlusPlus {
     }
 
     private void setInstrument(Block block, NoteBlockInstrument instrument) {
+        String instrumentName = instrument.getSerializedName();
+
         if(!backups.containsKey(block)) {
             backups.put(block, block.defaultBlockState().instrument());
+        }
+        if(!ModdedInstruments.contains(instrumentName)) {
+            ModdedInstruments.add(instrumentName);
         }
         block.getStateDefinition().getPossibleStates().forEach(blockState -> blockState.instrument = instrument);
     }

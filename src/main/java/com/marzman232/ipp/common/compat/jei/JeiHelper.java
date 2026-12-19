@@ -70,9 +70,16 @@ public class JeiHelper implements IModPlugin {
 		});
 
 		bottoms.forEach((instrument, blocks) -> {
+			boolean isAddedByMod = InstrumentPlusPlus.ModdedInstruments.contains(instrument.getSerializedName());
+			String source;
+			if (isAddedByMod) {
+				source = "jei.ipp.source.ipp";
+			} else {
+				source = "jei.ipp.source.minecraft";
+			}
 			Ingredient bottom = Ingredient.of(blocks.stream());
 			ResourceLocation id = ResourceLocation.fromNamespaceAndPath(MODID, "instrument/" + instrument.getSerializedName());
-			shadows.add(new MusicalInstrumentShadowRecipe(id, bottom, instrument));
+			shadows.add(new MusicalInstrumentShadowRecipe(id, bottom, instrument, source));
 		});
 
 		return shadows;
